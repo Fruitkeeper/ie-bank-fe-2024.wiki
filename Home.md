@@ -62,7 +62,7 @@ We will used GitHub Flow with feature branches fro development and pull request 
 ## Functional requirements
 1- The system shall display a homepage when users access the root URL (/).  
 2- The system shall allow users to create a bank account.  
-3- The system shall allow users to input the following details during account creation: Name, Country, Currency and Account balance
+3- The system shall allow users to input the following details during account creation: Name, Country, Currency and Account balance.  
 4- The system shall store the account details in a PostgreSQL database.  
 5- The system shall allow users to view a list of their bank accounts.  
 6- The system shall validate user inputs, such as ensuring no fields are left empty or fill them with default values.  

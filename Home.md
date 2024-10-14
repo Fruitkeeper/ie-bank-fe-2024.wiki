@@ -88,7 +88,7 @@ We will used GitHub Flow with feature branches fro development and pull request 
 1- All data must be encrypted using industry-standard encryption methods.  
 2- The system must implement role-based access control (RBAC) to ensure that only authorized personnel can access sensitive information.    
 3- The system must enforce multi-factor authentication.  
-4- The system must have an automated intrusion detection and prevention system (IDPS) that continuously monitors network traffic for suspicious activity. 
+4- The system must have an automated intrusion detection and prevention system (IDPS) that continuously monitors network traffic for suspicious activity.   
 5- All components of the system, including application code, third-party libraries, and the underlying infrastructure, must undergo regular security patching and updates to address known vulnerabilities.   
 
 
@@ -122,7 +122,7 @@ We will used GitHub Flow with feature branches fro development and pull request 
 ### Cost management
 1- The system must track resource usage and spending in real-time, ensuring cost optimization.  
 2- All virtual machines and resources must be optimized for cost efficiency.  
-3- Monthly budgets must be established, and alerts should be triggered when 79.99% of the allocated budget is consumed.
+3- Monthly budgets must be established, and alerts should be triggered when 79.99% of the allocated budget is consumed.  
 4- Implement forecasting models to predict future usage and optimize resources accordingly to prevent cost overruns.  
 5- The system must be able to allocate costs to different business porjects (development, UAT, etc..).  
 
@@ -142,7 +142,7 @@ We will used GitHub Flow with feature branches fro development and pull request 
 ![My Image](images/Captura de pantalla 2024-10-15 004143.png)
 
 ### Entity relationship diagram
-![My Image](images/Captura de pantalla 2024-10-15 010215.png)
+![My Image](images/Captura%20de%20pantalla%202024-10-15%20010215.png)
 
 
 ### Data flow diagram

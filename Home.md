@@ -28,7 +28,7 @@ The software we are developping is for bank management. I will allow users to ma
 
 ### System Context
 
-There are 4 components: 
+There are the 4 components: 
 - Frontend: Handles user interactions and displays the bank account management interface.
 - Backend: Handles business logic and interacts sith the database. 
 - Database: Stores the user data, bank accounts and transactions.
@@ -37,7 +37,7 @@ There are 4 components:
 ### Infrastructure Architecture design 
 
 
-
+![My Image](images/Captura de pantalla 2024-10-15 005822.png)
 
 TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
@@ -85,18 +85,20 @@ We will used GitHub Flow with feature branches fro development and pull request 
 
 ### Security
 
+1- All data must be encrypted using industry-standard encryption methods.  
+2- The system must implement role-based access control (RBAC) to ensure that only authorized personnel can access sensitive information.    
+3- The system must enforce multi-factor authentication.  
+4- The system must have an automated intrusion detection and prevention system (IDPS) that continuously monitors network traffic for suspicious activity. 
+5- All components of the system, including application code, third-party libraries, and the underlying infrastructure, must undergo regular security patching and updates to address known vulnerabilities.   
 
-TODO: describe 5 non functional requirements for application system security controls applied for each environment;
-
-Reference links:
-- Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview-security
-- Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
-1- The system must perform automated backups of critical data, ideally every 24h and store in diferent geographical locations. 
-2- The system must ensure that the maximum allowable data loss during a disaster does not exceed 15 minutes. 
-3- The system must be fully recoverable within 1 hour. 
 
 ### Availability and reliability
 
+1- The system must maintain close to 100% uptime, including the application and database services.  
+2- The system must have a failover mechanism to automatically switch to a backup instance of the application or database in case of a problem.   
+3- The system must continuously monitor the health of the application and database services.   
+4- The system must be able to automatically scale based on traffic or resource usage.  
+5- The system must be capable of disaster recovery.  
 
 
 
@@ -118,7 +120,11 @@ Reference links:
 
 
 ### Cost management
-
+1- The system must track resource usage and spending in real-time, ensuring cost optimization.  
+2- All virtual machines and resources must be optimized for cost efficiency.  
+3- Monthly budgets must be established, and alerts should be triggered when 79.99% of the allocated budget is consumed.
+4- Implement forecasting models to predict future usage and optimize resources accordingly to prevent cost overruns.  
+5- The system must be able to allocate costs to different business porjects (development, UAT, etc..).  
 
 
 ### System maintenance and support
@@ -133,34 +139,26 @@ Reference links:
 ## Software modelling
 
 ### Use Case and Sequential model
-
-TODO: Add at least 3 use case and sequence diagram/s and explain each use case. This sample table can be useful to qualify each use case.
-
-| Use Case Name | Register User |
-| --- | --- |
-| Summary | In order to get personalized or restricted information, place orders or do other specialized transactions a new user must register a username and password.
-| Basic Flow |  <ol><li> The use case start when a user indicates that he wants to register.</li><li>The system requests a username and password.</li><li>The user enters a username and password.</li><li>The system checks that the username does not duplicate any existing registered usernames.</li><li>The system requests a name (*), street, city, state, zipcode(*), phone and email address. Items marked by (*) are required.</li><li>The user enters the information.</li><li>The system determines the user's location and access level and stores all user information.</li><li>The system executes use case Register Preferences.</li><li>The system starts a login session and displays a welcome message based on the user's preferences.</li></ol>
-| Alternative Flows | <ul><li>Step 4: If the username duplicates an existing username the system displays a message and the use case goes back to step 2.</li><li>Step 5: If the user does not enter a required field, a message is displayed and the use case repeats step 4.
-| Extension Points | Register Preferences
-| Preconditions | none |
-| Postconditions | The user can now obtain data and perform functions according to his registered access level.
-| Business Rules | <ul><li>A registered user's location is the SBE location nearest his zip code.</li><li>Access levels are</li><ul><li>0: A user can access only data classification 0</li><li>1: The user can access data classification <= 1</li><li>2: The user can access data classification <= 2</li></ul></li></ul><br/>The default access level is 0
-
-Reference links:
-- Visual paradigm: https://online.visual-paradigm.com/app/diagrams/
+![My Image](images/Captura de pantalla 2024-10-15 004143.png)
 
 ### Entity relationship diagram
+![My Image](images/Captura de pantalla 2024-10-15 010215.png)
 
-TODO: Add an entity relationship diagram that represents the data model of the system. -->
 
 ### Data flow diagram
 
-TODO: Add a data flow diagram that represents the data flow of the system. -->
-
+![My Image](images/Captura de pantalla 2024-10-15 003333.png)
 ## Software Quality Assurance (SQA) requirements
 
 ### Test plan
 
-TODO: The following Test Plan sections contain a project-specific description of testing for this project.
-- Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
-- Tests to be Performed: This describe a detailed explanation of the tests that have been developed for the system, including links to each of the tests and to the test results.
+**Unit Tests:**
+
+- Account Model Tests: Verifying that the Account model initializes correctly with all required fields and default values.  
+
+
+**Functional Tests:**
+
+- Endpoint Availability:Checking that all API endpoints are accessible and return the correct status codes.  
+- Account Management Tests: Testing the creation, retrieval, updating, and deletion of accounts through the API.  
+- Error Handling: Ensuring that the system gracefully handles invalid requests and provides meaningful error messages.  

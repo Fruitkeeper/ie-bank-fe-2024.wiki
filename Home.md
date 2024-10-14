@@ -37,7 +37,7 @@ There are the 4 components:
 ### Infrastructure Architecture design 
 
 I has issues uploading the diagrams. You can find them inside the images.
-Path to the image: images/Captura de pantalla 2024-10-15 005822.png
+Inside images. 
 
 TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
@@ -139,14 +139,15 @@ We will used GitHub Flow with feature branches fro development and pull request 
 ## Software modelling
 
 ### Use Case and Sequential model
-Path to the image: images/Captura de pantalla 2024-10-15 004143.png)
+Inside images.
 
 ### Entity relationship diagram
-Path to the image: images/Captura%20de%20pantalla%202024-10-15%20010215.png)
+Inside images.
 
 
 ### Data flow diagram
-Path to the image: images/Captura de pantalla 2024-10-15 003333.png
+Inside images.
+
 ## Software Quality Assurance (SQA) requirements
 
 ### Test plan

@@ -62,10 +62,10 @@ We will used GitHub Flow with feature branches fro development and pull request 
 ## Functional requirements
 1- The system shall display a homepage when users access the root URL (/).
 2- The system shall allow users to create a bank account.
-3- The system shall allow users to input the following details during account creation: Name, Country and Account balance
+3- The system shall allow users to input the following details during account creation: Name, Country, Currency and Account balance
 4- The system shall store the account details in a PostgreSQL database.
 5- The system shall allow users to view a list of their bank accounts.
-6- The system shall validate user inputs, such as ensuring no fields are left empty.
+6- The system shall validate user inputs, such as ensuring no fields are left empty or fill them with default values.
 7- The system shall provide a REST API for account creation.
 8- The system shall allow users to delete a bank account.
 9- The system shall implement API error handling, including validation errors and database connection issues.
@@ -73,71 +73,62 @@ We will used GitHub Flow with feature branches fro development and pull request 
 11- The system shall log all user actions in the backend for auditing purposes.
 12- The system shall display appropriate messages on account creation success or failure.
 13-The system shall have input validation for the country field, ensuring it accepts only valid country names.
-14- The system shall allow users to query accounts by country.
+14- The system shall should display nothing damaging for the IE Bank Corp. 
 15- The system shall integrate with Azure Application Insights for monitoring.
 16- The system shall ensure that deployments to UAT use the same configuration as the production environment.
 17- The system shall handle 404 errors and display user-friendly error pages.
 18-The system shall support internationalization for the frontend (future feature).
-19-The system shall encrypt sensitive data such as passwords.
+19-The system shall encrypt sensitive data such as passwords (future feature).
 20- The system shall handle user authentication and authorization (future feature).
 
 ## Non-functional requirements
 
 ### Security
 
+
 TODO: describe 5 non functional requirements for application system security controls applied for each environment;
 
 Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview-security
 - Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
+1- The system must perform automated backups of critical data, ideally every 24h and store in diferent geographical locations. 
+2- The system must ensure that the maximum allowable data loss during a disaster does not exceed 15 minutes. 
+3- The system must be fully recoverable within 1 hour. 
 
 ### Availability and reliability
 
-TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
 
-Reference links:
-- Service Level Agreements (SLA) for Azure Services: https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1
-- Product availability: https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/
-- Azure reliability documentation: https://learn.microsoft.com/en-us/azure/reliability/overview
-- Reliability guides by service: https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
+
 
 ### Recoverability
 
-TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
+1- The system must perform automated backups of critical data, ideally every 24h and store in diferent geographical locations. 
+2- The system must ensure that the maximum allowable data loss during a disaster does not exceed 15 minutes. 
+3- The system must be fully recoverable within 1 hour. 
+4- A disaster recovery test must be conducted every 6 months to ensure the system can be restored. 
+5- Fault-tolerant database: The system must use fault-tolerant, high-availability database solutions (such as Azure PostgreSQL with replication) 
 
-Reference links:
-- Disaster recovery overview: https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 
 ### Business Continuity
+1-The system must implement an automatic failover strategy between Azure Availability Zones.
+2- Ideally all critical components of the system must be deployed in a minimum of two Azure regions. 
+3- Business-critical functions must be accessible remotely during a disaster, ensuring that employees can continue working, especially so professors get paid and students pay their tuition. 
+4- A Business Continuity Plan must be established and updated annually. 
+5- In case of a disaster, predefined communication protocols (alerts, emails, etc.) must be triggered to inform relevant stakeholders within 15 minutes.
 
-TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
-
-Reference links:
-- Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
 
 ### Cost management
 
-TODO: describe 5 non functional requirements for cost management, which is the process of planning and controlling the budget of a project or business. Cost management aims to minimize the cost of the project or business.
 
-Reference links:
-- Gets started: Manage cloud costs: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/get-started/manage-costs
-- Azure App Service: https://azure.microsoft.com/en-us/pricing/details/app-service/linux
-- PostgreSQL: https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
 
 ### System maintenance and support
 
-TODO: describe 5 non functional requirements for system maintenance and support, which is the process of maintaining and supporting the system for end users in production. System maintenance and support aims to minimize the time and effort required to maintain and support the system.
+1- The system must have 24/7 monitoring to detect anomalies and provide proactive maintenance.
+2- All errors and warnings must be logged in real-time, and notifications should be sent to the support team.
+3- System updates and maintenance must be scheduled during low-traffic periods with prior notice.
+4- A service level agreement must be in place to ensure that critical issues are resolved within 4 hours, and low-priority issues within 24 hours.
+5- The system must support automatic patching of security vulnerabilities. 
 
-Reference links:
-- Azure Monitor overview: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-- Azure Application Insights overview: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
-- Overview of Log Analytics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview
-- Apply design principles and advanced operations: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/design-principles
-- Workload operations in cloud management: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/considerations/workload
 
 ## Software modelling
 

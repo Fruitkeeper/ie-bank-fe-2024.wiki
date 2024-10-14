@@ -60,26 +60,26 @@ Reference links:
 We will used GitHub Flow with feature branches fro development and pull request for code review. Code merged into "main" will be automatically deployed into the UAT environment. Development commits will trigger deployment into the Developpement environment. Only after passin through UAT, we will release to production. 
 
 ## Functional requirements
-1- The system shall display a homepage when users access the root URL (/).
-2- The system shall allow users to create a bank account.
+1- The system shall display a homepage when users access the root URL (/).  
+2- The system shall allow users to create a bank account.  
 3- The system shall allow users to input the following details during account creation: Name, Country, Currency and Account balance
-4- The system shall store the account details in a PostgreSQL database.
-5- The system shall allow users to view a list of their bank accounts.
-6- The system shall validate user inputs, such as ensuring no fields are left empty or fill them with default values.
-7- The system shall provide a REST API for account creation.
-8- The system shall allow users to delete a bank account.
-9- The system shall implement API error handling, including validation errors and database connection issues.
-10- The system shall allow users to update account information.
-11- The system shall log all user actions in the backend for auditing purposes.
-12- The system shall display appropriate messages on account creation success or failure.
-13-The system shall have input validation for the country field, ensuring it accepts only valid country names.
-14- The system shall should display nothing damaging for the IE Bank Corp. 
-15- The system shall integrate with Azure Application Insights for monitoring.
-16- The system shall ensure that deployments to UAT use the same configuration as the production environment.
-17- The system shall handle 404 errors and display user-friendly error pages.
-18-The system shall support internationalization for the frontend (future feature).
-19-The system shall encrypt sensitive data such as passwords (future feature).
-20- The system shall handle user authentication and authorization (future feature).
+4- The system shall store the account details in a PostgreSQL database.  
+5- The system shall allow users to view a list of their bank accounts.  
+6- The system shall validate user inputs, such as ensuring no fields are left empty or fill them with default values.  
+7- The system shall provide a REST API for account creation.  
+8- The system shall allow users to delete a bank account.  
+9- The system shall implement API error handling, including validation errors and database connection issues.  
+10- The system shall allow users to update account information.  
+11- The system shall log all user actions in the backend for auditing purposes.  
+12- The system shall display appropriate messages on account creation success or failure.  
+13-The system shall have input validation for the country field, ensuring it accepts only valid country names.  
+14- The system shall should display nothing damaging for the IE Bank Corp.   
+15- The system shall integrate with Azure Application Insights for monitoring.  
+16- The system shall ensure that deployments to UAT use the same configuration as the production environment.  
+17- The system shall handle 404 errors and display user-friendly error pages.  
+18-The system shall support internationalization for the frontend (future feature).  
+19-The system shall encrypt sensitive data such as passwords (future feature).  
+20- The system shall handle user authentication and authorization (future feature).  
 
 ## Non-functional requirements
 
@@ -102,19 +102,19 @@ Reference links:
 
 ### Recoverability
 
-1- The system must perform automated backups of critical data, ideally every 24h and store in diferent geographical locations. 
-2- The system must ensure that the maximum allowable data loss during a disaster does not exceed 15 minutes. 
-3- The system must be fully recoverable within 1 hour. 
-4- A disaster recovery test must be conducted every 6 months to ensure the system can be restored. 
-5- Fault-tolerant database: The system must use fault-tolerant, high-availability database solutions (such as Azure PostgreSQL with replication) 
+1- The system must perform automated backups of critical data, ideally every 24h and store in diferent geographical locations.   
+2- The system must ensure that the maximum allowable data loss during a disaster does not exceed 15 minutes.   
+3- The system must be fully recoverable within 1 hour.   
+4- A disaster recovery test must be conducted every 6 months to ensure the system can be restored.   
+5- Fault-tolerant database: The system must use fault-tolerant, high-availability database solutions.  
 
 
 ### Business Continuity
-1-The system must implement an automatic failover strategy between Azure Availability Zones.
-2- Ideally all critical components of the system must be deployed in a minimum of two Azure regions. 
-3- Business-critical functions must be accessible remotely during a disaster, ensuring that employees can continue working, especially so professors get paid and students pay their tuition. 
-4- A Business Continuity Plan must be established and updated annually. 
-5- In case of a disaster, predefined communication protocols (alerts, emails, etc.) must be triggered to inform relevant stakeholders within 15 minutes.
+1-The system must implement an automatic failover strategy between Azure Availability Zones.  
+2- Ideally all critical components of the system must be deployed in a minimum of two Azure regions.   
+3- Business-critical functions must be accessible remotely during a disaster, ensuring that employees can continue working, especially so professors get paid and students pay their tuition.   
+4- A Business Continuity Plan must be established and updated annually.   
+5- In case of a disaster, predefined communication protocols (alerts, emails, etc.) must be triggered to inform relevant stakeholders within 15 minutes.  
 
 
 ### Cost management
@@ -123,11 +123,11 @@ Reference links:
 
 ### System maintenance and support
 
-1- The system must have 24/7 monitoring to detect anomalies and provide proactive maintenance.
-2- All errors and warnings must be logged in real-time, and notifications should be sent to the support team.
-3- System updates and maintenance must be scheduled during low-traffic periods with prior notice.
-4- A service level agreement must be in place to ensure that critical issues are resolved within 4 hours, and low-priority issues within 24 hours.
-5- The system must support automatic patching of security vulnerabilities. 
+1- The system must have 24/7 monitoring to detect anomalies and provide proactive maintenance.  
+2- All errors and warnings must be logged in real-time, and notifications should be sent to the support team.  
+3- System updates and maintenance must be scheduled during low-traffic periods with prior notice (not like some games who don't warn).  
+4- A service level agreement must be in place to ensure that critical issues are resolved within 4 hours, and low-priority issues within 24 hours.  
+5- The system must support automatic patching of security vulnerabilities.   
 
 
 ## Software modelling
